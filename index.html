@@ -1,10 +1,64 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Ansh AI  Studio</title>
-</head>
-<body>
-<h1>welcome to Ansh aI Studio</h1>
-<p>This is my first website created using github!</p>
-</body>
+<h1>welcome to Ansh AI Studio</h1>
+    <p>This is my first website created using github!</p>
+
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            font-family: sans-serif;
+            text-align: center;
+            padding-top: 30px;
+        }
+        #myInput {
+            width: 280px;
+            padding: 10px;
+            border-radius: 20px;
+            border: 2px solid #38bdf8;
+            background-color: #1e293b;
+            color: white;
+            margin-top: 20px;
+        }
+        #myUL {
+            list-style-type: none;
+            padding: 0;
+            width: 280px;
+            margin: 10px auto;
+        }
+        #myUL li a {
+            padding: 10px;
+            color: #38bdf8;
+            text-decoration: none;
+            display: block;
+            border-bottom: 1px solid #334155;
+        }
+    </style>
+
+    <input type="text" id="myInput" onkeyup="searchFunction()" placeholder="Search AI tools...">
+
+    <ul id="myUL">
+      <li><a href="#">AI Chatbot</a></li>
+      <li><a href="#">Image Generator</a></li>
+      <li><a href="#">Prompt Guide</a></li>
+    </ul>
+
+    <script>
+    function searchFunction() {
+        var input, filter, ul, li, a, i, txtValue;
+        input = document.getElementById("myInput");
+        filter = input.value.toUpperCase();
+        ul = document.getElementById("myUL");
+        li = ul.getElementsByTagName("li");
+
+        for (i = 0; i < li.length; i++) {
+            a = li[i].getElementsByTagName("a")[0];
+            txtValue = a.textContent || a.innerText;
+            if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                li[i].style.display = "";
+            } else {
+                li[i].style.display = "none";
+            }
+        }
+    }
+    </script>
+    </body>
 </html>
