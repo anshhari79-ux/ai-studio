@@ -62,3 +62,43 @@
     </script>
     </body>
 </html>
+<div class="chat-container" style="width: 100%; max-width: 400px; height: 400px; background-color: #1e293b; border: 2px solid #38bdf8; border-radius: 20px; margin: 20px auto; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;">
+    <div class="chat-header" style="background-color: #334155; padding: 12px; font-weight: bold; color: #38bdf8;">🟢 Ansh AI Chatroom</div>
+    <div class="chat-screen" id="chatScreen" style="flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; text-align: left;">
+        <div class="message bot-message" style="background-color: #334155; color: #f8fafc; padding: 10px 14px; border-radius: 15px; align-self: flex-start; max-width: 75%;">Hello! Yahan aap live chat kar sakte hain. Aapka naam kya hai?</div>
+    </div>
+    <div class="chat-input-box" style="display: flex; padding: 10px; background-color: #334155; gap: 10px;">
+        <input type="text" id="userInput" placeholder="Type your message..." style="flex: 1; padding: 10px; border-radius: 20px; border: 1px solid #475569; background-color: #0f172a; color: white; outline: none;">
+        <button onclick="sendMyMessage()" style="background-color: #38bdf8; color: #0f172a; border: none; padding: 0 15px; border-radius: 20px; font-weight: bold; cursor: pointer;">Send</button>
+    </div>
+</div>
+
+<script>
+    function sendMyMessage() {
+        var inputField = document.getElementById("userInput");
+        var text = inputField.value.trim();
+        if (text === "") return;
+
+        var chatScreen = document.getElementById("chatScreen");
+
+        // User Message
+        var userDiv = document.createElement("div");
+        userDiv.className = "message user-message";
+        userDiv.style = "background-color: #38bdf8; color: #0f172a; padding: 10px 14px; border-radius: 15px; align-self: flex-end; max-width: 75%;";
+        userDiv.innerText = text;
+        chatScreen.appendChild(userDiv);
+
+        inputField.value = "";
+        chatScreen.scrollTop = chatScreen.scrollHeight;
+
+        // Bot Reply
+        setTimeout(function() {
+            var botDiv = document.createElement("div");
+            botDiv.className = "message bot-message";
+            botDiv.style = "background-color: #334155; color: #f8fafc; padding: 10px 14px; border-radius: 15px; align-self: flex-start; max-width: 75%;";
+            botDiv.innerText = "Mast! Aapne kaha: '" + text + "'. Ansh AI Studio par aapka chat box chal gaya! 🔥";
+            chatScreen.appendChild(botDiv);
+            chatScreen.scrollTop = chatScreen.scrollHeight;
+        }, 1000);
+    }
+</script>
