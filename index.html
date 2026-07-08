@@ -102,3 +102,29 @@
         }, 1000);
     }
 </script>
+// Smart Auto Bot Reply
+        setTimeout(function() {
+            var botDiv = document.createElement("div");
+            botDiv.className = "message bot-message";
+            botDiv.style = "background-color: #334155; color: #f8fafc; padding: 10px 14px; border-radius: 15px; align-self: flex-start; max-width: 75%;";
+            
+            var lowerText = text.toLowerCase();
+            var reply = "";
+
+            // Alag alag message ke liye alag alag jawab
+            if (lowerText.includes("hello") || lowerText.includes("hi")) {
+                reply = "Hey! Hello. Kaise hain aap?";
+            } else if (lowerText.includes("kaise ho") || lowerText.includes("how are you")) {
+                reply = "Main ekdum badhiya hoon! Aap batao, kya chal raha hai?";
+            } else if (lowerText.includes("naam") || lowerText.includes("name")) {
+                reply = "Mera naam Ansh AI Bot hai! Aur mujhe Ansh ne banaya hai. 😎";
+            } else if (lowerText.includes("kya kar rhe ho") || lowerText.includes("kya kar rahe ho")) {
+                reply = "Bas aapki website par baith kar aap se chatting kar raha hoon!";
+            } else {
+                reply = "Wah! Mujhe aapki baat '" + text + "' sunkar maza aaya. Kuch aur pucho?";
+            }
+
+            botDiv.innerText = reply;
+            chatScreen.appendChild(botDiv);
+            chatScreen.scrollTop = chatScreen.scrollHeight;
+        }, 1000);
