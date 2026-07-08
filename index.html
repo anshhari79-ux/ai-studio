@@ -125,6 +125,13 @@
             }
 
             botDiv.innerText = reply;
-            chatScreen.appendChild(botDiv);
-            chatScreen.scrollTop = chatScreen.scrollHeight;
-        }, 1000);
+
+        // Ek important cheez: Is botDiv ko aapko chat screen wale container mein add karna hoga
+        // Maan lete hain aapke chat box ki id 'chat-container' hai:
+        var chatContainer = document.getElementById("chat-container");
+        if (chatContainer) {
+            chatContainer.appendChild(botDiv);
+        }
+
+    }, 1000); // 1000ms yaani 1 second ka delay
+}
