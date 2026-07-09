@@ -97,43 +97,22 @@
             botDiv.className = "message bot-message";
             botDiv.style = "background-color: #334155; color: #f8fafc; padding: 10px 14px; border-radius: 15px; align-self: flex-start; max-width: 75%;";
             botDiv.innerText = "Mast! Aapne kaha: '" + text + "'. Ansh AI Studio par aapka chat box chal gaya! 🔥";
-            chatScreen.appendChild(botDiv);
-            chatScreen.scrollTop = chatScreen.scrollHeight;
-        }, 1000);
-    }
-</script>
-// Smart Auto Bot Reply
-        setTimeout(function() {
-            var botDiv = document.createElement("div");
-            botDiv.className = "message bot-message";
-            botDiv.style = "background-color: #334155; color: #f8fafc; padding: 10px 14px; border-radius: 15px; align-self: flex-start; max-width: 75%;";
-            
             var lowerText = text.toLowerCase();
-            var reply = "";
 
-            // Alag alag message ke liye alag alag jawab
-            if (lowerText.includes("hello") || lowerText.includes("hi")) {
-                reply = "Hey! Hello. Kaise hain aap?";
-            } else if (lowerText.includes("kaise ho") || lowerText.includes("how are you")) {
-                reply = "Main ekdum badhiya hoon! Aap batao, kya chal raha hai?";
-            } else if (lowerText.includes("naam") || lowerText.includes("name")) {
-                reply = "Mera naam Ansh AI Bot hai! Aur mujhe Ansh ne banaya hai. 😎";
-            } else if (lowerText.includes("kya kar rhe ho") || lowerText.includes("kya kar rahe ho")) {
-                reply = "Bas aapki website par baith kar aap se chatting kar raha hoon!";
-            } else {
-             else {
-    reply = "Mast! Mujhe Aajkal bohot kuch naya sunne ko mil raha hai.";
-}
-            }
-
-            botDiv.innerText = reply;
-
-        // Ek important cheez: Is botDiv ko aapko chat screen wale container mein add karna hoga
-        // Maan lete hain aapke chat box ki id 'chat-container' hai:
-        var chatContainer = document.getElementById("chat-container");
-        if (chatContainer) {
-            chatContainer.appendChild(botDiv);
+        // Alag alag message ke liye alag alag jawab
+        if (lowerText.includes("hello") || lowerText.includes("hi")) {
+            reply = "Hey! Hello. Kaise hain aap?";
+        } else if (lowerText.includes("kaise ho")) {
+            reply = "Main ekdum badhiya hoon! Aap batao, kya chal raha hai?";
+        } else if (lowerText.includes("naam") || lowerText.includes("name")) {
+            reply = "Mera naam Ansh AI Bot hai! Aur mujhe Ansh ne banaya hai.";
+        } else if (lowerText.includes("kya kar rhe ho")) {
+            reply = "Bas aapki website par baith kar aap se chatting kar raha hoon.";
+        } else {
+            reply = "Mast! Mujhe Aajkal bohot kuch naya sunne ko mil raha hai.";
         }
 
-    }, 1000); // 1000ms yaani 1 second ka delay
-}
+        botDiv.innerText = reply;
+        chatScreen.appendChild(botDiv);
+        chatScreen.scrollTop = chatScreen.scrollHeight;
+    }, 1000); // 1 second ka delay
