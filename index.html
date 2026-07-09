@@ -69,7 +69,7 @@
     </div>
     <div class="chat-input-box" style="display: flex; padding: 10px; background-color: #334155; gap: 10px;">
         <input type="text" id="userInput" placeholder="Type your message..." style="flex: 1; padding: 10px; border-radius: 20px; border: 1px solid #475569; background-color: #0f172a; color: white; outline: none;">
-        <button onclick="sendMyMessage()" style="background-color: #38bdf8; color: #0f172a; border: none; padding: 0 15px; border-radius: 20px; font-weight: bold; cursor: pointer;">Send</button>
+        <button onclick="sendMyMessage()">Send</button>
     </div>
 </div>
 
@@ -96,7 +96,7 @@
             var botDiv = document.createElement("div");
             botDiv.className = "message bot-message";
             botDiv.style = "background-color: #334155; color: #f8fafc; padding: 10px 14px; border-radius: 15px; align-self: flex-start; max-width: 75%;";
-          reply = "Mast! Mujhe Aajkal bohot kuch naya sunne ko mil raha hai.";
+          var reply = "Mast! Mujhe Aajkal bohot kuch naya sunne ko mil raha hai.";
             var lowerText = text.toLowerCase();
 
         // Alag alag message ke liye alag alag jawab
@@ -116,3 +116,7 @@
         chatScreen.appendChild(botDiv);
         chatScreen.scrollTop = chatScreen.scrollHeight;
     }, 1000); // 1 second ka delay
+}
+</script>
+</body>
+</html>
