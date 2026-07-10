@@ -109,8 +109,16 @@
         } else if (lowerText.includes("kya kar rhe ho")) {
             reply = "Bas aapki website par baith kar aap se chatting kar raha hoon.";
         } else {
-            reply = "Mast! Mujhe Aajkal bohot kuch naya sunne ko mil raha hai.";
-        }
+   var replies = [
+      "Achha! Aur batao.",
+      "Ye interesting hai.",
+      "Main sun raha hoon.",
+      "Iske baare mein aur batao.",
+      "Samajh gaya."
+   ];
+
+   reply = replies[Math.floor(Math.random() * replies.length)];
+}
 
         botDiv.innerText = reply;
         chatScreen.appendChild(botDiv);
