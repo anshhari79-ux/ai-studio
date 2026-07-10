@@ -1,6 +1,9 @@
-<h1>welcome to Ansh AI Studio</h1>
-    <p>This is my first website created using github!</p>
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ansh AI Studio</title>
     <style>
         body {
             background-color: #0f172a;
@@ -31,100 +34,115 @@
             display: block;
             border-bottom: 1px solid #334155;
         }
-    </style>
-
-    <input type="text" id="myInput" onkeyup="searchFunction()" placeholder="Search AI tools...">
-
-    <ul id="myUL">
-      <li><a href="#">AI Chatbot</a></li>
-      <li><a href="#">Image Generator</a></li>
-      <li><a href="#">Prompt Guide</a></li>
-    </ul>
-
-    <script>
-    function searchFunction() {
-        var input, filter, ul, li, a, i, txtValue;
-        input = document.getElementById("myInput");
-        filter = input.value.toUpperCase();
-        ul = document.getElementById("myUL");
-        li = ul.getElementsByTagName("li");
-
-        for (i = 0; i < li.length; i++) {
-            a = li[i].getElementsByTagName("a")[0];
-            txtValue = a.textContent || a.innerText;
-            if (txtValue.toUpperCase().indexOf(filter) > -1) {
-                li[i].style.display = "";
-            } else {
-                li[i].style.display = "none";
-            }
+        .chat-image {
+            max-width: 100%;
+            border-radius: 8px;
+            margin-top: 8px;
+            display: block;
         }
-    }
-    </script>
+    </style>
+</head>
+<body>
 
+<h1>Welcome to Ansh AI Studio</h1>
+<p>This is my first website created using github</p>
 
-<div class="chat-container" style="width: 100%; max-width: 400px; height: 400px; background-color: #1e293b; border: 2px solid #38bdf8; border-radius: 20px; margin: 20px auto; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;">
-    <div class="chat-header" style="background-color: #334155; padding: 12px; font-weight: bold; color: #38bdf8;">🟢 Ansh AI Chatroom</div>
-    <div class="chat-screen" id="chatScreen" style="flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; text-align: left;">
-        <div class="message bot-message" style="background-color: #334155; color: #f8fafc; padding: 10px 14px; border-radius: 15px; align-self: flex-start; max-width: 75%;">Hello! Yahan aap live chat kar sakte hain. Aapka naam kya hai?</div>
+<input type="text" id="myInput" onkeyup="searchFunction()" placeholder="Search AI tools...">
+<ul id="myUL">
+    <li><a href="#">AI Chatbot</a></li>
+    <li><a href="#">Image Generator</a></li>
+    <li><a href="#">Prompt Guide</a></li>
+</ul>
+
+<div class="chat-container" style="width: 100%; max-width: 400px; height: 400px; background-color: #1e293b; border: 2px solid #334155; margin: 20px auto; display: flex; flex-direction: column; text-align: left; border-radius: 10px; overflow: hidden;">
+    <div class="chat-header" style="background-color: #334155; padding: 12px; font-weight: bold; color: #38bdf8;">Ansh AI Bot</div>
+    <div class="chat-screen" id="chatScreen" style="flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;">
+        <div class="message bot-message" style="background-color: #334155; color: #f8fafc; padding: 10px 14px; border-radius: 15px; align-self: flex-start;">Hey! Main Ansh ka banaya hua chatbot hoon. Kuch dekhna hai toh likho 'show me [topic]'!</div>
     </div>
     <div class="chat-input-box" style="display: flex; padding: 10px; background-color: #334155; gap: 10px;">
-        <input type="text" id="userInput" placeholder="Type your message..." style="flex: 1; padding: 10px; border-radius: 20px; border: 1px solid #475569; background-color: #0f172a; color: white; outline: none;">
-        <button onclick="sendMyMessage()">Send</button>
-        </div>
+        <input type="text" id="userInput" placeholder="Type your message..." style="flex: 1; padding: 10px; border-radius: 20px; border: none; outline: none; color: #000;">
+        <button onclick="sendMessage()" style="padding: 10px 15px; background-color: #38bdf8; border: none; border-radius: 20px; color: #0f172a; font-weight: bold; cursor: pointer;">Send</button>
+    </div>
 </div>
 
 <script>
-    function sendMyMessage() {
-        var inputField = document.getElementById("userInput");
-        var text = inputField.value.trim();
-        if (text === "") return;
+// Search bar function
+function searchFunction() {
+    var input, filter, ul, li, a, i, txtValue;
+    input = document.getElementById("myInput");
+    filter = input.value.toUpperCase();
+    ul = document.getElementById("myUL");
+    li = ul.getElementsByTagName("li");
 
-        var chatScreen = document.getElementById("chatScreen");
-
-        // User Message
-        var userDiv = document.createElement("div");
-        userDiv.className = "message user-message";
-        userDiv.style = "background-color: #38bdf8; color: #0f172a; padding: 10px 14px; border-radius: 15px; align-self: flex-end; max-width: 75%;";
-        userDiv.innerText = text;
-        chatScreen.appendChild(userDiv);
-
-        inputField.value = "";
-        chatScreen.scrollTop = chatScreen.scrollHeight;
-
-        // Bot Reply
-        setTimeout(function() {
-            var botDiv = document.createElement("div");
-            botDiv.className = "message bot-message";
-            botDiv.style = "background-color: #334155; color: #f8fafc; padding: 10px 14px; border-radius: 15px; align-self: flex-start; max-width: 75%;";
-          var reply = "Mast! Mujhe Aajkal bohot kuch naya sunne ko mil raha hai.";
-            var lowerText = text.toLowerCase();
-
-        // Alag alag message ke liye alag alag jawab
-        if (lowerText.includes("hello") || lowerText.includes("hi")) {
-            reply = "Hey! Hello. Kaise hain aap?";
-        } else if (lowerText.includes("kaise ho")) {
-            reply = "Main ekdum badhiya hoon! Aap batao, kya chal raha hai?";
-        } else if (lowerText.includes("naam") || lowerText.includes("name")) {
-            reply = "Mera naam Ansh AI Bot hai! Aur mujhe Ansh ne banaya hai.";
-        } else if (lowerText.includes("kya kar rhe ho")) {
-            reply = "Bas aapki website par baith kar aap se chatting kar raha hoon.";
-         } else {
-            var replies = [
-      "Achha! Aur batao.",
-      "Ye interesting hai.",
-      "Main sun raha hoon.",
-      "Iske baare mein aur batao.",
-      "Samajh gaya."
-   ];
-
-   reply = replies[Math.floor(Math.random() * replies.length)];
+    for (i = 0; i < li.length; i++) {
+        a = li[i].getElementsByTagName("a")[0];
+        txtValue = a.textContent || a.innerText;
+        if (txtValue.toUpperCase().indexOf(filter) > -1) {
+            li[i].style.display = "";
+        } else {
+            li[i].style.display = "none";
+        }
+    }
 }
 
-        botDiv.innerText = reply;
+// Chatbot Send Message function
+function sendMessage() {
+    var inputField = document.getElementById("userInput");
+    var text = inputField.value.trim();
+    if (text === "") return;
+
+    var chatScreen = document.getElementById("chatScreen");
+
+    // User Message Display
+    var userDiv = document.createElement("div");
+    userDiv.className = "message user-message";
+    userDiv.style = "background-color: #38bdf8; color: #0f172a; padding: 10px 14px; border-radius: 15px; align-self: flex-end;";
+    userDiv.innerText = text;
+    chatScreen.appendChild(userDiv);
+
+    inputField.value = "";
+    chatScreen.scrollTop = chatScreen.scrollHeight;
+    // Bot Response Logic
+    setTimeout(function() {
+        var botDiv = document.createElement("div");
+        botDiv.className = "message bot-message";
+        botDiv.style = "background-color: #334155; color: #f8fafc; padding: 10px 14px; border-radius: 15px; align-self: flex-start;";
+        
+        var lowerText = text.toLowerCase();
+
+        // Image Generation Command ('show me')
+        if (lowerText.startsWith("show me ")) {
+            var searchTerm = text.substring(8).trim();
+            var randomId = Math.floor(Math.random() * 1000);
+            var imageUrl = "https://picsum.photos/600/400?sig=" + randomId;
+
+            botDiv.innerHTML = "Ji, yeh rahi aapki <strong>" + searchTerm + "</strong> ki image: <br><img class='chat-image' src='" + imageUrl + "' alt='" + searchTerm + "'>";
+        } 
+        // Text reply commands
+        else if (lowerText.includes("hello") || lowerText.includes("hi")) {
+            botDiv.innerText = "Hey! Hello. Kaise hain aap?";
+        } else if (lowerText.includes("kaise ho")) {
+            botDiv.innerText = "Main ekdum badhiya hoon! Aap batao, kya chal raha hai?";
+        } else if (lowerText.includes("naam") || lowerText.includes("name")) {
+            botDiv.innerText = "Mera naam Ansh AI Bot hai! Aur mujhe Ansh ne banaya hai.";
+        } else if (lowerText.includes("kya kar rhe ho")) {
+            botDiv.innerText = "Bas aapki website par baith kar aap se chatting kar raha hoon.";
+        } else {
+            var replies = [
+                "Achha! Aur batao.",
+                "Ye interesting hai.",
+                "Main sun raha hoon.",
+                "Iske baare mein aur batao.",
+                "Samajh gaya."
+            ];
+            botDiv.innerText = replies[Math.floor(Math.random() * replies.length)];
+        }
+
         chatScreen.appendChild(botDiv);
         chatScreen.scrollTop = chatScreen.scrollHeight;
-    }, 1000); // 1 second ka delay
+    }, 1000);
 }
 </script>
+
 </body>
 </html>
