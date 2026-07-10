@@ -70,7 +70,7 @@
     <div class="chat-input-box" style="display: flex; padding: 10px; background-color: #334155; gap: 10px;">
         <input type="text" id="userInput" placeholder="Type your message..." style="flex: 1; padding: 10px; border-radius: 20px; border: 1px solid #475569; background-color: #0f172a; color: white; outline: none;">
         <button onclick="sendMyMessage()">Send</button>
-    </div>
+        </div>
 </div>
 
 <script>
@@ -108,9 +108,8 @@
             reply = "Mera naam Ansh AI Bot hai! Aur mujhe Ansh ne banaya hai.";
         } else if (lowerText.includes("kya kar rhe ho")) {
             reply = "Bas aapki website par baith kar aap se chatting kar raha hoon.";
-        
-} else {
-   var replies = [
+         } else {
+            var replies = [
       "Achha! Aur batao.",
       "Ye interesting hai.",
       "Main sun raha hoon.",
@@ -126,5 +125,6 @@
         chatScreen.scrollTop = chatScreen.scrollHeight;
     }, 1000); // 1 second ka delay
 }
+</script>
 </body>
 </html>
